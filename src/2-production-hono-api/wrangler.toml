@@ -1,0 +1,19 @@
+name = "hono-api"
+main = "src/start/workers.ts"
+compatibility_date = "2024-01-01"
+
+[env.production]
+name = "hono-api-production"
+vars = { NODE_ENV = "production" }
+
+[env.staging]
+name = "hono-api-staging"
+vars = { NODE_ENV = "staging" }
+
+[env.development]
+name = "hono-api-dev"
+vars = { NODE_ENV = "development" }
+
+# Secrets (set via: wrangler secret put <NAME>)
+# - JWT_SECRET
+# - DATABASE_URL

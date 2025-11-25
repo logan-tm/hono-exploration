@@ -1,0 +1,48 @@
+{
+  "name": "2-production-hono-api",
+  "type": "module",
+  "dependencies": {
+    "@hono/node-server": "^1.19.6",
+    "@hono/zod-validator": "^0.7.4",
+    "hono": "^4.10.6",
+    "zod": "^4.1.12"
+  },
+  "version": "1.0.0",
+  "description": "Universal Hono API template for Node.js and Cloudflare Workers",
+  "main": "dist/node/start/node.js",
+  "scripts": {
+    "dev": "NODE_ENV=development tsx watch src/start/node.ts",
+    "dev:workers": "wrangler dev src/node/workers.ts",
+    "build": "npm run build:node && npm run build:workers",
+    "build:node": "tsc -p tsconfig.node.json",
+    "build:workers": "tsc -p tsconfig.workers.json",
+    "start": "NODE_ENV=production node dist/node/start/node.js",
+    "test": "vitest",
+    "test:coverage": "vitest --coverage",
+    "test:ui": "vitest --ui",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "format": "prettier --write src",
+    "format:check": "prettier --check src",
+    "typecheck": "tsc --noEmit",
+    "deploy:workers:dev": "wrangler deploy --env development",
+    "deploy:workers:staging": "wrangler deploy --env staging",
+    "deploy:workers:production": "wrangler deploy --env production",
+    "deploy:docker": "docker build -t hono-api . && docker push hono-api",
+    "secrets:set": "node scripts/set-secrets.js",
+    "secrets:list": "wrangler secret list"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251119.0",
+    "@types/node": "^24.10.1",
+    "@typescript-eslint/eslint-plugin": "^8.47.0",
+    "@typescript-eslint/parser": "^8.47.0",
+    "dotenv": "^17.2.3",
+    "eslint": "^9.39.1",
+    "prettier": "^3.6.2",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.10",
+    "wrangler": "^4.49.0"
+  }
+}
